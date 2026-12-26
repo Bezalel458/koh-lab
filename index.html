@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for prof victor koh &middot; lead, community eye care, cipeh</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the glaucoma work, and where I think I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Longitudinal Association Between Disc Hemorrhage and Primary Open-Angle Glaucoma Progression: A Systematic Review and Meta-Analysis</i>, Tan, Tan, Tai, Chan, Lun, Tham &amp; Koh, Ophthalmic Epidemiology 33(3), 2026 &nbsp;&middot;&nbsp; and <i>Multi-Comparison of Different Ocular Imaging Modality-based Deep Learning Models for Visually Significant Cataract Detection</i>, Ophthalmology Science 5(6), 2025.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">Pooled odds ratio 4.51 for POAG and 5.15 for normal tension glaucoma.<span class="sting">fifteen of the twenty-two studies are retrospective. that is where small-study effects live.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The protocol is pre-registered, the heterogeneity is modest at 44 per cent, and the topological finding that haemorrhage location maps onto where the field deteriorates is the sort of internal consistency that is hard to get by accident. I find the result convincing.</p>
+          <p>The one thing I would want before leaning on the number is a funnel plot. <em>A small retrospective series that found no relationship between baseline disc haemorrhage and progression is systematically less likely to have been submitted, accepted and indexed than one that found a strong relationship.</em> The pooled estimate inherits that filter, and the inheritance is largest exactly where the individual studies are smallest.</p>
+          <p>The next tab builds a literature from a known true effect, applies a publication filter, and pools it. With a realistic filter the pooled estimate lands well above the truth, and the funnel plot is visibly one-sided while each individual study remains perfectly honest.</p>
+          <p>Egger&rsquo;s test and a trim-and-fill or selection-model adjusted estimate would settle it in an afternoon on data you already have. With an effect this large I would expect most of it to survive, which is precisely the argument for running the test.</p>
+          <p class="why">a strong effect can afford the scrutiny, and passing it would make the result much harder to dispute.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">Community-based eye care and novel glaucoma diagnostic algorithms.<span class="sting">screening studies that only confirm the screen-positives measure sensitivity upward.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Running detection out into the community and closing the loop back to individualised work-up is the part of your programme I find most worth joining, because it is the part where the statistics are hardest and least often done properly.</p>
+          <p>The specific trap is partial verification. In a community programme it is rarely ethical or affordable to give everyone the full reference work-up, so <em>typically only screen-positives are fully verified</em>. Sensitivity and specificity computed on that verified subset are biased, usually with sensitivity too high, because the false negatives were never looked for.</p>
+          <p>The corrections are well established, Begg and Greenes for the standard case, and in a programme designed from the start you can do better by verifying a random sample of screen-negatives. Even a small verified negative sample pins down the thing the design otherwise cannot see.</p>
+          <p class="why">it decides whether a screening programme knows its own miss rate.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Retinal photographs matching slit beam and anterior segment for cataract detection.<span class="sting">the ensembles add nothing. that is the finding that changes what a programme buys.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>In the 2025 cataract comparison the retinal model reaches an internal AUC of 97.0 and no ensemble significantly improves on it. For a community programme that is the operationally important sentence, because retinal photography is already being done for diabetic retinopathy screening and the marginal cost of cataract detection is then close to zero.</p>
+          <p>The statistical caveat is that this is a null result, and a null is only as strong as the power behind it. Framing it as an equivalence test, with a pre-stated margin of perhaps two AUC points, would turn a non-significant difference into a positive claim that the cheap modality is sufficient.</p>
+          <p>The other number I would want in the open is the non-mydriatic community figure, 89.8, read against the operating threshold rather than the AUC. Sensitivity at a fixed cut point degrades faster than AUC does when the case mix shifts, and sensitivity is what a screening programme actually lives with.</p>
+          <p class="why">the deployment argument rests on a null, so the null needs the stronger framing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am a 2026 biomedical engineering graduate now in R&amp;D at Siemens Healthineers, and community eye care is the setting where the questions I care about stop being academic: who gets recruited, who gets verified, and what a reported accuracy means once the population changes.</p>
+    <p class="lead">My own work has been on the measurement end: an automated FSL and Luigi diffusion pipeline at University Medical Center Groningen run unattended across a cohort, and a final-year thesis estimating subject-specific haemodynamic response functions in ADNI.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>a literature built from a known truth</h2></div>
+    <p class="mine"><b>The true odds ratio below is fixed at 2.50.</b> Thirty studies of varying size each estimate it honestly. Then a publication filter decides which ones you ever get to read, and the survivors are pooled under random effects. <span class="eq">OR&#770;<sub>pooled</sub> | published</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated funnel plot and pooled odds ratio under a publication filter" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="publication filter">
+        <button id="f-none" aria-pressed="false">no filter</button>
+        <button id="f-mild" aria-pressed="true">realistic filter</button>
+        <button id="f-hard" aria-pressed="false">strong filter</button>
+      </span>
+      <span class="hint" id="hint">realistic filter: the pooled estimate sits well above the true 2.50, and no single study lied.</span>
+    </div>
+    <p class="caveat">Simulation of small-study effects, not a reanalysis of the published meta-analysis. Thirty studies draw unbiased log odds ratios around a true value of 2.50, with between-study heterogeneity and within-study precision set by sample size. Significant studies are always published; non-significant ones survive with a probability that rises with their size. Pooling is random-effects, as in the published meta-analysis, which is what gives the small studies enough weight to matter.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>Publication filtering biases a pooled estimate <strong>upward without any individual study being wrong</strong>, which is what makes it hard to argue about from the forest plot alone.</p>
+    <p>The bias is concentrated in the small studies, so it shows up as <strong>funnel asymmetry</strong> rather than as heterogeneity. A low I&sup2; does not rule it out. It also bites hardest under <strong>random-effects pooling</strong>, because that is what gives the small studies enough weight to move the total.</p>
+    <p>A trim-and-fill or selection-model adjusted estimate gives a defensible lower bound, and reporting both the raw and the adjusted pooled odds ratio costs a sentence.</p>
+    <p>For an effect as large as 4.51 the adjustment will usually leave a clinically meaningful association standing, which is <strong>exactly why running the test is worth it</strong>.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>An automated FSL and Luigi diffusion pipeline at UMCG Groningen, run unattended across a cohort, with auditable quality control.</div></li>
+      <li><span>02</span><div>Subject-specific haemodynamic response estimation from resting-state fMRI in ADNI.</div></li>
+      <li><span>03</span><div>Comfort with the screening-statistics toolkit: verification bias, operating thresholds, and what shifts when a model leaves the clinic.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version controlled and documented.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the glaucoma work, and where I think I could contribute.","How much of a <b>pooled odds ratio of 4.51</b> survives a funnel plot.","Four years of imaging pipelines and cohort statistics."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+
+function axes(c,L,R,T,B){ c.strokeStyle=col.rule; c.lineWidth=1;
+  c.beginPath(); c.moveTo(L,B); c.lineTo(R,B); c.moveTo(L,T); c.lineTo(L,B); c.stroke(); }
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){ if(!qw) return; qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qFun(); else if(qsel===1) qVer(); else qEq();
+  qx.globalAlpha=1; }
+function qFun(){
+  lab(qx,qw*0.04,qh*0.13,"the missing corner",col.ink,11);
+  const L=qw*0.14,R=qw*0.90,B=qh*0.82,T=qh*0.26; axes(qx,L,R,T,B);
+  const rr=rng(31), mid=L+(R-L)*0.52;
+  for(let i=0;i<50;i++){
+    const prec=rr();
+    const sp=(1-prec)*(R-L)*0.42;
+    const e=gauss(rr)*sp*0.5;
+    const x=mid+e, y=T+(B-T)*(1-prec);
+    if(prec<0.5 && e<-sp*0.15) continue;
+    qx.fillStyle=col.accent2; qx.globalAlpha=(.25+.75*qm)*0.62;
+    qx.beginPath(); qx.arc(Math.max(L+4,Math.min(R-4,x)),y,2.8,0,Math.PI*2); qx.fill();
+  }
+  qx.globalAlpha=.25+.75*qm;
+  qx.strokeStyle=col.rule; qx.setLineDash([3,3]);
+  qx.beginPath(); qx.moveTo(mid,T); qx.lineTo(L+(R-L)*0.08,B); qx.moveTo(mid,T); qx.lineTo(R-(R-L)*0.04,B); qx.stroke(); qx.setLineDash([]);
+  lab(qx,L+8,B-12,"small and null: never published",col.accent,10);
+  lab(qx,qw*0.5,qh*0.95,"log odds ratio",col.muted,10,"center");
+  lab(qx,qw*0.04,qh*0.21,"precision",col.muted,10);
+}
+function qVer(){
+  lab(qx,qw*0.04,qh*0.13,"only the positives get checked",col.ink,11);
+  const L=qw*0.12,T=qh*0.28, cwid=qw*0.055, chh=qh*0.15;
+  let n=0;
+  for(let r0=0;r0<3;r0++) for(let c0=0;c0<12;c0++){
+    const x=L+c0*cwid*1.16, y=T+r0*chh*1.35;
+    const pos=(n%7===0);
+    qx.strokeStyle=pos?col.accent:col.rule; qx.lineWidth=pos?2:1;
+    qx.strokeRect(x,y,cwid,chh*0.82);
+    if(pos){ qx.fillStyle=col.accent; qx.globalAlpha=(.25+.75*qm)*0.28;
+      qx.fillRect(x,y,cwid,chh*0.82); qx.globalAlpha=.25+.75*qm; }
+    n++;
+  }
+  lab(qx,qw*0.04,qh*0.86,"verified",col.accent,10);
+  lab(qx,qw*0.04,qh*0.94,"never verified, so misses are invisible",col.muted,10);
+}
+function qEq(){
+  lab(qx,qw*0.04,qh*0.13,"not different, or not measured?",col.ink,11);
+  const L=qw*0.12,R=qw*0.92,y0=qh*0.56;
+  qx.strokeStyle=col.rule; qx.beginPath(); qx.moveTo(L,qh*0.80); qx.lineTo(R,qh*0.80); qx.stroke();
+  const zero=(L+R)/2, marg=(R-L)*0.11;
+  qx.strokeStyle=col.accent2; qx.setLineDash([4,3]);
+  qx.beginPath(); qx.moveTo(zero-marg,qh*0.26); qx.lineTo(zero-marg,qh*0.74);
+  qx.moveTo(zero+marg,qh*0.26); qx.lineTo(zero+marg,qh*0.74); qx.stroke(); qx.setLineDash([]);
+  const w=(0.5+0.45*Math.sin(qT*0.8))*(R-L)*0.30;
+  qx.strokeStyle=col.accent; qx.lineWidth=2.6;
+  qx.beginPath(); qx.moveTo(zero-w,y0); qx.lineTo(zero+w,y0); qx.stroke();
+  qx.fillStyle=col.accent; qx.beginPath(); qx.arc(zero,y0,4,0,Math.PI*2); qx.fill();
+  lab(qx,zero,qh*0.90,"equivalence margin: 2 AUC points",col.accent2,10,"center");
+}
+
+const capc=document.getElementById("cap"), cx=capc.getContext("2d");
+let cw2=0,ch2=0, filt=1;
+const TRUE_LOR=Math.log(2.50), TAU=0.42;
+let res={all:[],pub:[],pooled:0,poolAll:0};
+function recompute(){
+  const r=rng(2026), NS=30;
+  const all=[], pub=[];
+  for(let i=0;i<NS;i++){
+    const nStud=25+Math.floor(Math.pow(r(),2.2)*170);
+    const se=3.3/Math.sqrt(nStud);
+    const est=TRUE_LOR+gauss(r)*TAU+gauss(r)*se;
+    const z=est/se;
+    const st={lor:est,se:se,n:nStud,z:z};
+    all.push(st);
+    let p;
+    if(filt===0) p=1;
+    else if(z>=1.96) p=1;
+    else p = (filt===1) ? 0.22+0.40*Math.min(1,nStud/200)
+                        : 0.04+0.16*Math.min(1,nStud/200);
+    if(r()<p) pub.push(st);
+  }
+  // random-effects pooling, as the published meta-analysis uses
+  const pool=arr=>{ let num=0,den=0;
+    for(const s of arr){ const w=1/(s.se*s.se+TAU*TAU); num+=w*s.lor; den+=w; }
+    return den?Math.exp(num/den):0; };
+  res={all:all,pub:pub,pooled:pool(pub),poolAll:pool(all)};
+}
+function capResize(){ const r=fitCanvas(capc); if(r){ cw2=r.width; ch2=r.height; } }
+function capFrame(){
+  if(!cw2) return;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.11,R=cw2*0.62,T=ch2*0.14,B=ch2*0.82;
+  axes(cx,L,R,T,B);
+  const lo=-0.4, hi=2.6;
+  const maxP=Math.max.apply(null,res.all.map(s=>1/s.se));
+  const X=v=>L+(R-L)*((v-lo)/(hi-lo));
+  const Y=p=>B-(B-T)*(p/maxP);
+  cx.strokeStyle=col.rule; cx.setLineDash([3,3]);
+  cx.beginPath(); cx.moveTo(X(TRUE_LOR),T); cx.lineTo(X(TRUE_LOR),B); cx.stroke(); cx.setLineDash([]);
+  lab(cx,X(TRUE_LOR)+5,T+4,"truth: OR 2.50",col.muted,10);
+  for(const s of res.all){
+    const inPub=res.pub.indexOf(s)>=0;
+    cx.globalAlpha=inPub?0.85:0.22;
+    cx.fillStyle=inPub?col.accent:col.rule;
+    cx.beginPath(); cx.arc(X(s.lor),Y(1/s.se),3.1,0,Math.PI*2); cx.fill();
+  }
+  cx.globalAlpha=1;
+  cx.strokeStyle=col.accent2; cx.lineWidth=2.2;
+  cx.beginPath(); cx.moveTo(X(Math.log(res.pooled)),T-4); cx.lineTo(X(Math.log(res.pooled)),B+4); cx.stroke();
+  lab(cx,L,T-10,"precision",col.muted,10);
+  lab(cx,(L+R)/2,B+22,"log odds ratio",col.muted,10,"center");
+  const rx=R+cw2*0.06;
+  cx.save(); cx.textAlign="left";
+  cx.font="600 "+Math.round(Math.min(cw2*0.080,34))+"px "+MONO;
+  cx.fillStyle = res.pooled>2.9?col.accent2:col.accent; cx.textBaseline="middle";
+  cx.fillText(res.pooled.toFixed(2), rx, T+28);
+  cx.restore();
+  lab(cx,rx,T+58,"pooled OR, as published",col.ink,10.5);
+  lab(cx,rx,T+80,"true OR 2.50",col.muted,10);
+  lab(cx,rx,T+98,res.pub.length+" of "+res.all.length+" studies visible",col.muted,10);
+  lab(cx,rx,T+124,"inflation: "+((res.pooled/2.50-1)*100).toFixed(0)+"%",col.accent,10.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("f-none",filt===0); press("f-mild",filt===1); press("f-hard",filt===2);
+  recompute();
+  document.getElementById("hint").textContent =
+    res.pub.length+" of "+res.all.length+" studies published: pooled OR "+res.pooled.toFixed(2)+
+    " against a true 2.50, with every study honest.";
+}
+document.getElementById("f-none").onclick=()=>{filt=0;upd();};
+document.getElementById("f-mild").onclick=()=>{filt=1;upd();};
+document.getElementById("f-hard").onclick=()=>{filt=2;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
